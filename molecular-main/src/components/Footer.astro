@@ -1,0 +1,17 @@
+---
+import { siteConfig } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-zinc-200">
+  <div
+    class="mx-auto flex min-h-20 w-[min(100%-2rem,70rem)] flex-wrap items-center justify-between gap-3"
+  >
+    <p class="text-sm text-zinc-600">Built with clarity and intention. {year}</p>
+    <div class="flex items-center gap-4 text-sm">
+      <a href={siteConfig.social.linkedin} class="hover:text-red-600">LinkedIn</a>
+      <a href={siteConfig.social.github} class="hover:text-red-600">GitHub</a>
+      <a href={siteConfig.social.email} class="hover:text-red-600">Email</a>
+    </div>
+  </div>
+</footer>

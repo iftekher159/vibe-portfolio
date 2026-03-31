@@ -1,0 +1,73 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import EmailCTA from "../components/EmailCTA.astro";
+import { featuredProjects, moreProjects } from "../data/projects";
+import { siteConfig } from "../data/site";
+---
+
+<MainLayout
+  title={`Projects | ${siteConfig.name}`}
+  description="Selected projects by M. Iftekher Hossain."
+  activePage="projects"
+>
+  <section class="grid gap-6">
+    <span class="text-xs uppercase tracking-[0.12em] text-red-600">Projects</span>
+    <h1 class="max-w-5xl text-5xl leading-[0.9] md:text-7xl">
+      Projects that prioritize clarity and execution.
+    </h1>
+    <p class="max-w-3xl text-zinc-600">
+      A mix of shipped work and focused experiments. Each one keeps structure
+      simple while solving a real problem.
+    </p>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-3xl leading-none md:text-5xl">Featured projects</h2>
+    <div class="mt-8 grid grid-cols-12 gap-4">
+      {featuredProjects.map((project) => (
+        <ProjectCard
+          featured={project.featured}
+          title={project.title}
+          description={project.description}
+          impact={project.impact}
+          tags={project.tags}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <h2 class="text-3xl leading-none md:text-5xl">More projects</h2>
+      <p class="text-zinc-600">Small scoped work with clean delivery.</p>
+    </div>
+    <div class="grid grid-cols-12 gap-4">
+      {moreProjects.map((project) => (
+        <ProjectCard
+          title={project.title}
+          description={project.description}
+          tags={project.tags}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-3xl leading-none md:text-5xl">How I approach work</h2>
+    <ul class="mt-5 list-disc space-y-2 pl-5 text-zinc-600">
+      <li>Start with user clarity before UI polish.</li>
+      <li>Reduce complexity before adding features.</li>
+      <li>Ship in small steps with measurable quality.</li>
+    </ul>
+  </section>
+
+  <section class="mt-14">
+    <EmailCTA
+      heading="Get the weekly breakdowns by email."
+      copy="Practical notes on building, decision-making, and digital execution, shared once per week."
+      inputId="email-projects"
+      buttonText="Join the weekly"
+    />
+  </section>
+</MainLayout>

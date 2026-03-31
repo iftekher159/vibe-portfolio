@@ -1,0 +1,36 @@
+---
+import { siteConfig } from "../data/site";
+interface Props {
+  activePage: "home" | "about" | "projects";
+}
+
+const { activePage } = Astro.props;
+---
+
+<header class="sticky top-0 z-30 border-b border-zinc-200/90 bg-white/90 backdrop-blur">
+  <div
+    class="mx-auto flex min-h-16 w-[min(100%-2rem,70rem)] items-center justify-between gap-4"
+  >
+    <a href="/" class="text-sm md:text-base">{siteConfig.name}</a>
+    <nav class="flex items-center gap-5 text-sm" aria-label="Main navigation">
+      <a class:list={["nav-link", activePage === "home" && "nav-link-active"]} href="/">
+        Home
+      </a>
+      <a
+        class:list={["nav-link", activePage === "about" && "nav-link-active"]}
+        href="/about"
+      >
+        About
+      </a>
+      <a
+        class:list={["nav-link", activePage === "projects" && "nav-link-active"]}
+        href="/projects"
+      >
+        Projects
+      </a>
+      <a href="#join-weekly" class="rounded-full border border-zinc-900 px-3 py-2 text-xs hover:border-red-600 hover:text-red-600 md:text-sm">
+        Join weekly
+      </a>
+    </nav>
+  </div>
+</header>

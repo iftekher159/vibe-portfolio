@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Portrait Placeholder</title>
+  <desc id="desc">Minimal placeholder for homepage portrait.</desc>
+  <rect width="1200" height="1200" fill="#ffffff"/>
+  <circle cx="600" cy="450" r="170" fill="#111111"/>
+  <path d="M280 980c55-165 186-270 320-270s265 105 320 270" fill="#111111"/>
+  <circle cx="1030" cy="170" r="36" fill="#e10600"/>
+</svg>

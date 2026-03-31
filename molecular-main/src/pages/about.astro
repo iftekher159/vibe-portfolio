@@ -1,0 +1,85 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import EmailCTA from "../components/EmailCTA.astro";
+import { siteConfig } from "../data/site";
+---
+
+<MainLayout
+  title={`About | ${siteConfig.name}`}
+  description="About M. Iftekher Hossain and the work philosophy behind this portfolio."
+  activePage="about"
+>
+  <section class="grid gap-6">
+    <span class="text-xs uppercase tracking-[0.12em] text-red-600">About</span>
+    <h1 class="max-w-5xl text-5xl leading-[0.9] md:text-7xl">
+      I build with taste, clarity, and intention.
+    </h1>
+  </section>
+
+  <section class="mt-14 grid grid-cols-12 gap-4">
+    <article class="col-span-12 grid gap-4 md:col-span-8">
+      <p class="text-zinc-600">
+        I am M. Iftekher Hossain. I focus on practical digital work that is
+        simple on the surface and solid underneath.
+      </p>
+      <p class="text-zinc-600">
+        My approach combines strong visual direction, clear UX decisions, and
+        clean implementation that stays maintainable over time.
+      </p>
+      <p class="text-zinc-600">
+        I care about shipping work that is calm, modern, and useful without
+        unnecessary complexity.
+      </p>
+    </article>
+    <aside class="col-span-12 rounded-xl border border-zinc-200 p-6 md:col-span-4">
+      <h2 class="text-2xl leading-none">Current focus</h2>
+      <p class="mt-3 text-zinc-600">
+        Shipping high-quality small products and sharing weekly ideas on
+        LinkedIn around building systems and improving execution.
+      </p>
+    </aside>
+  </section>
+
+  <section class="mt-14 grid grid-cols-12 gap-4">
+    <article class="col-span-12 rounded-xl border border-zinc-200 p-6 md:col-span-4">
+      <h3 class="text-xl leading-none">Clarity</h3>
+      <p class="mt-3 text-zinc-600">Simple structure, strong hierarchy, and clear decisions.</p>
+    </article>
+    <article class="col-span-12 rounded-xl border border-zinc-200 p-6 md:col-span-4">
+      <h3 class="text-xl leading-none">Momentum</h3>
+      <p class="mt-3 text-zinc-600">Small scoped execution that ships consistently.</p>
+    </article>
+    <article class="col-span-12 rounded-xl border border-zinc-200 p-6 md:col-span-4">
+      <h3 class="text-xl leading-none">Craft</h3>
+      <p class="mt-3 text-zinc-600">Details that create trust without visual noise.</p>
+    </article>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-3xl leading-none md:text-5xl">What I do</h2>
+    <ul class="mt-5 list-disc space-y-2 pl-5 text-zinc-600">
+      <li>Design systems that stay clean and manageable.</li>
+      <li>Front-end implementation with performance in mind.</li>
+      <li>Product thinking around scope, priorities, and shipping.</li>
+      <li>Clear writing that helps ideas travel.</li>
+    </ul>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-3xl leading-none md:text-5xl">Highlights</h2>
+    <ul class="mt-5 list-disc space-y-2 pl-5 text-zinc-600">
+      <li>Shipped projects from idea to interface to delivery.</li>
+      <li>Built with a strong preference for minimal architecture.</li>
+      <li>Maintained a consistent weekly content habit.</li>
+    </ul>
+  </section>
+
+  <section class="mt-14">
+    <EmailCTA
+      heading="If you want the weekly ideas, join here."
+      copy="The same practical themes I share on LinkedIn, delivered in a clean weekly email format."
+      inputId="email-about"
+      buttonText="Get weekly notes"
+    />
+  </section>
+</MainLayout>

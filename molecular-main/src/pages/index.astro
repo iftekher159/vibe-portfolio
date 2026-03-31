@@ -1,0 +1,94 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import EmailCTA from "../components/EmailCTA.astro";
+import { homeProjects } from "../data/projects";
+import { siteConfig } from "../data/site";
+---
+
+<MainLayout
+  title={siteConfig.title}
+  description={siteConfig.description}
+  activePage="home"
+>
+  <section class="grid gap-8">
+    <span class="text-xs uppercase tracking-[0.12em] text-red-600">Portfolio</span>
+    <h1 class="max-w-5xl text-5xl leading-[0.9] md:text-8xl">
+      I design and build clean, high-impact digital work.
+    </h1>
+    <p class="max-w-3xl text-zinc-600">
+      Selected projects, practical ideas, and intentional systems. This site is
+      a focused snapshot of how I think and what I ship.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a href="/projects" class="rounded-full border border-red-600 bg-red-600 px-5 py-3 text-sm text-white hover:brightness-95">
+        View projects
+      </a>
+      <a href="#join-weekly" class="rounded-full border border-zinc-900 px-5 py-3 text-sm hover:text-red-600">
+        Join weekly notes
+      </a>
+    </div>
+  </section>
+
+  <section class="mt-10 flex justify-center">
+    <figure class="w-full max-w-sm">
+      <img
+        src="/images/portrait/portrait.jpg"
+        alt="Portrait of M. Iftekher Hossain"
+        class="mx-auto aspect-square w-full rounded-full border border-zinc-200 object-cover"
+      />
+      <figcaption class="mt-3 text-center text-xs text-zinc-500">
+        Replace this with your portrait image in `public/images/portrait/portrait.jpg`
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="mt-16 grid gap-3 border-y border-zinc-200 py-6 md:grid-cols-4">
+    <div class="border-l-2 border-zinc-900 pl-3 text-sm">Product-minded execution</div>
+    <div class="border-l-2 border-zinc-900 pl-3 text-sm">Front-end and UX focus</div>
+    <div class="border-l-2 border-zinc-900 pl-3 text-sm">Systems thinking</div>
+    <div class="border-l-2 border-zinc-900 pl-3 text-sm">Consistent shipping rhythm</div>
+  </section>
+
+  <section class="mt-16">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <h2 class="text-3xl leading-none md:text-5xl">Selected work</h2>
+      <p class="max-w-xl text-zinc-600">
+        A few projects that reflect a clear process: define the problem,
+        simplify the path, and ship with care.
+      </p>
+    </div>
+    <div class="grid grid-cols-12 gap-4">
+      {homeProjects.map((project) => (
+        <ProjectCard
+          featured={project.featured}
+          title={project.title}
+          description={project.description}
+          tags={project.tags}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-16">
+    <EmailCTA
+      heading="Get the weekly LinkedIn notes by email."
+      copy="One short email each week with practical ideas on building, systems, and career growth. No noise."
+      inputId="email-home"
+      buttonText="Join the weekly"
+    />
+  </section>
+
+  <section class="mt-16">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <h2 class="text-3xl leading-none md:text-5xl">A little about me</h2>
+      <p class="max-w-xl text-zinc-600">
+        I care about clear interfaces, strong user flow, and work that feels
+        intentional. I keep things simple, focused, and built to last.
+      </p>
+    </div>
+    <a href="/about" class="rounded-full border border-zinc-900 px-5 py-3 text-sm hover:text-red-600">
+      Read the about page
+    </a>
+  </section>
+</MainLayout>
