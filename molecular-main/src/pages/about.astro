@@ -9,75 +9,85 @@ import { siteConfig } from "../data/site";
   description="About M. Iftekher Hossain and the work philosophy behind this portfolio."
   activePage="about"
 >
-  <section class="grid gap-6">
-    <span class="text-xs uppercase tracking-[0.12em] text-red-600">About</span>
-    <h1 class="max-w-5xl text-5xl leading-[0.9] md:text-7xl">
+  <section class="max-w-3xl">
+    <span class="section-label">About</span>
+    <h1 class="font-display mt-6 text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] tracking-tight text-zinc-950">
       I build with taste, clarity, and intention.
     </h1>
   </section>
 
-  <section class="mt-14 grid grid-cols-12 gap-4">
-    <article class="col-span-12 grid gap-4 md:col-span-8">
-      <p class="text-zinc-600">
-        I am M. Iftekher Hossain. I focus on practical digital work that is
-        simple on the surface and solid underneath.
+  <section class="mt-14 grid gap-8 lg:mt-16 lg:grid-cols-[1fr_min(280px)] lg:gap-12">
+    <article class="grid gap-5">
+      <p class="prose-muted">
+        I am {siteConfig.name}. I focus on practical digital work that is simple on the surface and solid underneath.
       </p>
-      <p class="text-zinc-600">
-        My approach combines strong visual direction, clear UX decisions, and
-        clean implementation that stays maintainable over time.
+      <p class="prose-muted">
+        My approach combines strong visual direction, clear UX decisions, and clean implementation that stays maintainable over time.
       </p>
-      <p class="text-zinc-600">
-        I care about shipping work that is calm, modern, and useful without
-        unnecessary complexity.
+      <p class="prose-muted">
+        I care about shipping work that is calm, modern, and useful — without unnecessary complexity.
       </p>
     </article>
-    <aside class="col-span-12 rounded-xl border border-zinc-200 p-6 md:col-span-4">
-      <h2 class="text-2xl leading-none">Current focus</h2>
-      <p class="mt-3 text-zinc-600">
-        Shipping high-quality small products and sharing weekly ideas on
-        LinkedIn around building systems and improving execution.
+    <aside class="h-fit rounded-2xl border border-zinc-200 bg-zinc-50/80 p-6 lg:p-8">
+      <h2 class="font-display text-xl tracking-tight text-zinc-950">Current focus</h2>
+      <p class="prose-muted mt-3">
+        Shipping high-quality work and sharing weekly ideas on LinkedIn — systems, execution, and clarity.
       </p>
     </aside>
   </section>
 
-  <section class="mt-14 grid grid-cols-12 gap-4">
-    <article class="col-span-12 rounded-xl border border-zinc-200 p-6 md:col-span-4">
-      <h3 class="text-xl leading-none">Clarity</h3>
-      <p class="mt-3 text-zinc-600">Simple structure, strong hierarchy, and clear decisions.</p>
+  <section class="mt-14 grid gap-5 sm:grid-cols-3 lg:mt-16">
+    <article class="rounded-2xl border border-zinc-200 bg-white p-6">
+      <h3 class="font-display text-lg tracking-tight text-zinc-950">Clarity</h3>
+      <p class="prose-muted mt-3 text-sm">Structure, hierarchy, and decisions people can follow.</p>
     </article>
-    <article class="col-span-12 rounded-xl border border-zinc-200 p-6 md:col-span-4">
-      <h3 class="text-xl leading-none">Momentum</h3>
-      <p class="mt-3 text-zinc-600">Small scoped execution that ships consistently.</p>
+    <article class="rounded-2xl border border-zinc-200 bg-white p-6">
+      <h3 class="font-display text-lg tracking-tight text-zinc-950">Momentum</h3>
+      <p class="prose-muted mt-3 text-sm">Small scopes that ship on a steady rhythm.</p>
     </article>
-    <article class="col-span-12 rounded-xl border border-zinc-200 p-6 md:col-span-4">
-      <h3 class="text-xl leading-none">Craft</h3>
-      <p class="mt-3 text-zinc-600">Details that create trust without visual noise.</p>
+    <article class="rounded-2xl border border-zinc-200 bg-white p-6">
+      <h3 class="font-display text-lg tracking-tight text-zinc-950">Craft</h3>
+      <p class="prose-muted mt-3 text-sm">Details that build trust without noise.</p>
     </article>
   </section>
 
-  <section class="mt-14">
-    <h2 class="text-3xl leading-none md:text-5xl">What I do</h2>
-    <ul class="mt-5 list-disc space-y-2 pl-5 text-zinc-600">
-      <li>Design systems that stay clean and manageable.</li>
-      <li>Front-end implementation with performance in mind.</li>
-      <li>Product thinking around scope, priorities, and shipping.</li>
-      <li>Clear writing that helps ideas travel.</li>
+  <section class="mt-14 lg:mt-16">
+    <h2 class="section-title">What I do</h2>
+    <ul class="prose-muted mt-6 max-w-2xl list-none space-y-3 pl-0">
+      <li class="flex gap-3 border-l-2 border-zinc-200 pl-4">
+        Design systems that stay clean and manageable.
+      </li>
+      <li class="flex gap-3 border-l-2 border-zinc-200 pl-4">
+        Front-end implementation with performance in mind.
+      </li>
+      <li class="flex gap-3 border-l-2 border-zinc-200 pl-4">
+        Product thinking: scope, priorities, shipping.
+      </li>
+      <li class="flex gap-3 border-l-2 border-zinc-200 pl-4">
+        Writing that makes ideas easy to use.
+      </li>
     </ul>
   </section>
 
-  <section class="mt-14">
-    <h2 class="text-3xl leading-none md:text-5xl">Highlights</h2>
-    <ul class="mt-5 list-disc space-y-2 pl-5 text-zinc-600">
-      <li>Shipped projects from idea to interface to delivery.</li>
-      <li>Built with a strong preference for minimal architecture.</li>
-      <li>Maintained a consistent weekly content habit.</li>
+  <section class="mt-14 lg:mt-16">
+    <h2 class="section-title">Highlights</h2>
+    <ul class="prose-muted mt-6 max-w-2xl list-none space-y-3">
+      <li class="flex gap-3 before:mt-2 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-[#e10600]">
+        Shipped projects from idea to interface to delivery.
+      </li>
+      <li class="flex gap-3 before:mt-2 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-[#e10600]">
+        Strong preference for minimal, maintainable architecture.
+      </li>
+      <li class="flex gap-3 before:mt-2 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-[#e10600]">
+        Consistent weekly content habit.
+      </li>
     </ul>
   </section>
 
-  <section class="mt-14">
+  <section class="mt-14 lg:mt-16">
     <EmailCTA
       heading="If you want the weekly ideas, join here."
-      copy="The same practical themes I share on LinkedIn, delivered in a clean weekly email format."
+      copy="The same themes I share on LinkedIn — in one short weekly email."
       inputId="email-about"
       buttonText="Get weekly notes"
     />

@@ -15,7 +15,15 @@ This file documents the **local environment context** and **operational constrai
 The actual portfolio app lives under:
 
 - **App directory**: `molecular-main`
-- **Tech**: Astro + Tailwind (see `molecular-main/README.md`)
+- **Stack**: **Astro** (static site) + **Tailwind CSS v4** (via `@tailwindcss/vite` in `molecular-main/astro.config.mjs`)
+
+### Astro + Tailwind (where things live)
+
+- **Tailwind entry**: `molecular-main/src/styles/global.css` (`@import "tailwindcss"` + `@theme` / `@layer` utilities)
+- **Layouts / pages**: `molecular-main/src/layouts/*.astro`, `molecular-main/src/pages/*.astro`
+- **UI pieces**: `molecular-main/src/components/*.astro`
+- **Static assets** (images, favicon): `molecular-main/public/`
+- **Details**: `molecular-main/README.md`
 
 ## Run/build commands (from `molecular-main`)
 

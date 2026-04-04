@@ -11,84 +11,94 @@ import { siteConfig } from "../data/site";
   description={siteConfig.description}
   activePage="home"
 >
-  <section class="grid gap-8">
-    <span class="text-xs uppercase tracking-[0.12em] text-red-600">Portfolio</span>
-    <h1 class="max-w-5xl text-5xl leading-[0.9] md:text-8xl">
-      I design and build clean, high-impact digital work.
-    </h1>
-    <p class="max-w-3xl text-zinc-600">
-      Selected projects, practical ideas, and intentional systems. This site is
-      a focused snapshot of how I think and what I ship.
-    </p>
-    <div class="flex flex-wrap gap-3">
-      <a href="/projects" class="rounded-full border border-red-600 bg-red-600 px-5 py-3 text-sm text-white hover:brightness-95">
-        View projects
-      </a>
-      <a href="#join-weekly" class="rounded-full border border-zinc-900 px-5 py-3 text-sm hover:text-red-600">
-        Join weekly notes
-      </a>
+  <!-- Hero: text + portrait aligned, not stacked awkwardly -->
+  <section class="grid gap-12 lg:grid-cols-[1fr_min(320px,38%)] lg:items-center lg:gap-14 xl:gap-16">
+    <div class="flex min-w-0 flex-col gap-8">
+      <span class="section-label">Portfolio</span>
+      <h1 class="font-display max-w-4xl text-[clamp(2.25rem,5vw,4.25rem)] leading-[0.98] tracking-tight text-zinc-950">
+        I design and build clean, high-impact digital work.
+      </h1>
+      <p class="prose-muted max-w-xl">
+        Selected projects, practical ideas, and intentional systems — a focused snapshot of how I think and what I ship.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/projects" class="btn-primary"> View projects </a>
+        <a href="#join-weekly" class="btn-secondary"> Join weekly notes </a>
+      </div>
+    </div>
+    <div class="flex justify-center lg:justify-end">
+      <figure class="w-full max-w-[280px] sm:max-w-[300px] lg:max-w-none">
+        <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 shadow-sm ring-1 ring-zinc-900/5">
+          <img
+            src="/images/portrait/portrait.jpg"
+            alt={`Portrait of ${siteConfig.name}`}
+            width="400"
+            height="500"
+            class="aspect-[4/5] w-full object-cover"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="mt-3 text-center text-xs text-zinc-500">{siteConfig.name}</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="mt-10 flex justify-center">
-    <figure class="w-full max-w-sm">
-      <img
-        src="/images/portrait/portrait.jpg"
-        alt="Portrait of M. Iftekher Hossain"
-        class="mx-auto aspect-square w-full rounded-full border border-zinc-200 object-cover"
-      />
-      <figcaption class="mt-3 text-center text-xs text-zinc-500">
-        Replace this with your portrait image in `public/images/portrait/portrait.jpg`
-      </figcaption>
-    </figure>
+  <!-- Proof strip: readable on mobile -->
+  <section class="mt-16 border-y border-zinc-200 py-8 md:mt-20 md:py-10">
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <li class="border-l-2 border-zinc-900 pl-4 text-sm font-medium leading-snug text-zinc-800">
+        Product-minded execution
+      </li>
+      <li class="border-l-2 border-zinc-900 pl-4 text-sm font-medium leading-snug text-zinc-800">
+        Front-end &amp; UX focus
+      </li>
+      <li class="border-l-2 border-zinc-900 pl-4 text-sm font-medium leading-snug text-zinc-800">
+        Systems thinking
+      </li>
+      <li class="border-l-2 border-zinc-900 pl-4 text-sm font-medium leading-snug text-zinc-800">
+        Consistent shipping rhythm
+      </li>
+    </ul>
   </section>
 
-  <section class="mt-16 grid gap-3 border-y border-zinc-200 py-6 md:grid-cols-4">
-    <div class="border-l-2 border-zinc-900 pl-3 text-sm">Product-minded execution</div>
-    <div class="border-l-2 border-zinc-900 pl-3 text-sm">Front-end and UX focus</div>
-    <div class="border-l-2 border-zinc-900 pl-3 text-sm">Systems thinking</div>
-    <div class="border-l-2 border-zinc-900 pl-3 text-sm">Consistent shipping rhythm</div>
-  </section>
-
-  <section class="mt-16">
-    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-      <h2 class="text-3xl leading-none md:text-5xl">Selected work</h2>
-      <p class="max-w-xl text-zinc-600">
-        A few projects that reflect a clear process: define the problem,
-        simplify the path, and ship with care.
+  <section class="mt-16 md:mt-20">
+    <div class="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-8">
+      <h2 class="section-title">Selected work</h2>
+      <p class="prose-muted max-w-md md:text-right">
+        A clear process: define the problem, simplify the path, ship with care.
       </p>
     </div>
-    <div class="grid grid-cols-12 gap-4">
-      {homeProjects.map((project) => (
-        <ProjectCard
-          featured={project.featured}
-          title={project.title}
-          description={project.description}
-          tags={project.tags}
-        />
-      ))}
+    <div class="grid grid-cols-12 gap-5 md:gap-6">
+      {
+        homeProjects.map((project) => (
+          <ProjectCard
+            featured={project.featured}
+            title={project.title}
+            description={project.description}
+            tags={project.tags}
+          />
+        ))
+      }
     </div>
   </section>
 
-  <section class="mt-16">
+  <section class="mt-16 md:mt-20">
     <EmailCTA
       heading="Get the weekly LinkedIn notes by email."
-      copy="One short email each week with practical ideas on building, systems, and career growth. No noise."
+      copy="One short email each week: building, systems, and career growth — practical and direct."
       inputId="email-home"
       buttonText="Join the weekly"
     />
   </section>
 
-  <section class="mt-16">
-    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <h2 class="text-3xl leading-none md:text-5xl">A little about me</h2>
-      <p class="max-w-xl text-zinc-600">
-        I care about clear interfaces, strong user flow, and work that feels
-        intentional. I keep things simple, focused, and built to last.
+  <section class="mt-16 md:mt-20">
+    <div class="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+      <h2 class="section-title">A little about me</h2>
+      <p class="prose-muted max-w-md md:text-right">
+        Clear interfaces, strong flow, work that feels intentional — simple, focused, built to last.
       </p>
     </div>
-    <a href="/about" class="rounded-full border border-zinc-900 px-5 py-3 text-sm hover:text-red-600">
-      Read the about page
-    </a>
+    <a href="/about" class="btn-secondary"> Read about </a>
   </section>
 </MainLayout>

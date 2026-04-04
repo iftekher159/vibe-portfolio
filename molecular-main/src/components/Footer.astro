@@ -3,15 +3,17 @@ import { siteConfig } from "../data/site";
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-20 border-t border-zinc-200">
+<footer class="mt-24 border-t border-zinc-200 bg-white">
   <div
-    class="mx-auto flex min-h-20 w-[min(100%-2rem,70rem)] flex-wrap items-center justify-between gap-3"
+    class="mx-auto flex max-w-[72rem] flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
   >
-    <p class="text-sm text-zinc-600">Built with clarity and intention. {year}</p>
-    <div class="flex items-center gap-4 text-sm">
-      <a href={siteConfig.social.linkedin} class="hover:text-red-600">LinkedIn</a>
-      <a href={siteConfig.social.github} class="hover:text-red-600">GitHub</a>
-      <a href={siteConfig.social.email} class="hover:text-red-600">Email</a>
+    <p class="text-sm text-zinc-500">
+      {siteConfig.name} · {year}
+    </p>
+    <div class="flex flex-wrap items-center gap-6 text-sm font-medium text-zinc-700">
+      <a href={siteConfig.social.linkedin} class="transition hover:text-[#e10600]">LinkedIn</a>
+      <a href={siteConfig.social.github} class="transition hover:text-[#e10600]">GitHub</a>
+      <a href={siteConfig.social.email} class="transition hover:text-[#e10600]">Email</a>
     </div>
   </div>
 </footer>

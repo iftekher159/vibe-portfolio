@@ -11,61 +11,64 @@ import { siteConfig } from "../data/site";
   description="Selected projects by M. Iftekher Hossain."
   activePage="projects"
 >
-  <section class="grid gap-6">
-    <span class="text-xs uppercase tracking-[0.12em] text-red-600">Projects</span>
-    <h1 class="max-w-5xl text-5xl leading-[0.9] md:text-7xl">
-      Projects that prioritize clarity and execution.
+  <section class="max-w-3xl">
+    <span class="section-label">Projects</span>
+    <h1 class="font-display mt-6 text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] tracking-tight text-zinc-950">
+      Clarity and execution, in the work.
     </h1>
-    <p class="max-w-3xl text-zinc-600">
-      A mix of shipped work and focused experiments. Each one keeps structure
-      simple while solving a real problem.
+    <p class="prose-muted mt-6">
+      Shipped work and focused experiments — each one keeps structure simple and solves a real problem.
     </p>
   </section>
 
-  <section class="mt-14">
-    <h2 class="text-3xl leading-none md:text-5xl">Featured projects</h2>
-    <div class="mt-8 grid grid-cols-12 gap-4">
-      {featuredProjects.map((project) => (
-        <ProjectCard
-          featured={project.featured}
-          title={project.title}
-          description={project.description}
-          impact={project.impact}
-          tags={project.tags}
-        />
-      ))}
+  <section class="mt-14 lg:mt-16">
+    <h2 class="section-title">Featured</h2>
+    <div class="mt-8 grid grid-cols-12 gap-5 md:gap-6 lg:mt-10">
+      {
+        featuredProjects.map((project) => (
+          <ProjectCard
+            featured={project.featured}
+            title={project.title}
+            description={project.description}
+            impact={project.impact}
+            tags={project.tags}
+          />
+        ))
+      }
     </div>
   </section>
 
-  <section class="mt-14">
-    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-      <h2 class="text-3xl leading-none md:text-5xl">More projects</h2>
-      <p class="text-zinc-600">Small scoped work with clean delivery.</p>
+  <section class="mt-14 lg:mt-16">
+    <div class="mb-8 flex flex-col gap-2 md:mb-10 md:flex-row md:items-end md:justify-between">
+      <h2 class="section-title">More projects</h2>
+      <p class="prose-muted text-sm md:text-base">Small scope, clean delivery.</p>
     </div>
-    <div class="grid grid-cols-12 gap-4">
-      {moreProjects.map((project) => (
-        <ProjectCard
-          title={project.title}
-          description={project.description}
-          tags={project.tags}
-        />
-      ))}
+    <div class="grid grid-cols-12 gap-5 md:gap-6">
+      {
+        moreProjects.map((project) => (
+          <ProjectCard
+            title={project.title}
+            description={project.description}
+            tags={project.tags}
+          />
+        ))
+      }
     </div>
   </section>
 
-  <section class="mt-14">
-    <h2 class="text-3xl leading-none md:text-5xl">How I approach work</h2>
-    <ul class="mt-5 list-disc space-y-2 pl-5 text-zinc-600">
-      <li>Start with user clarity before UI polish.</li>
-      <li>Reduce complexity before adding features.</li>
-      <li>Ship in small steps with measurable quality.</li>
+  <section class="mt-14 lg:mt-16">
+    <h2 class="section-title">How I approach work</h2>
+    <ul class="prose-muted mt-6 max-w-2xl list-none space-y-3">
+      <li class="border-l-2 border-[#e10600]/40 pl-4">User clarity before UI polish.</li>
+      <li class="border-l-2 border-[#e10600]/40 pl-4">Reduce complexity before adding features.</li>
+      <li class="border-l-2 border-[#e10600]/40 pl-4">Ship in small steps with clear quality.</li>
     </ul>
   </section>
 
-  <section class="mt-14">
+  <section class="mt-14 lg:mt-16">
     <EmailCTA
       heading="Get the weekly breakdowns by email."
-      copy="Practical notes on building, decision-making, and digital execution, shared once per week."
+      copy="Building, decisions, and execution — once a week, straight to your inbox."
       inputId="email-projects"
       buttonText="Join the weekly"
     />

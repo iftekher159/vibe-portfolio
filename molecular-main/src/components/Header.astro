@@ -7,12 +7,19 @@ interface Props {
 const { activePage } = Astro.props;
 ---
 
-<header class="sticky top-0 z-30 border-b border-zinc-200/90 bg-white/90 backdrop-blur">
+<header
+  class="sticky top-0 z-30 border-b border-zinc-200/80 bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/80"
+>
   <div
-    class="mx-auto flex min-h-16 w-[min(100%-2rem,70rem)] items-center justify-between gap-4"
+    class="mx-auto flex max-w-[72rem] flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 lg:px-8"
   >
-    <a href="/" class="text-sm md:text-base">{siteConfig.name}</a>
-    <nav class="flex items-center gap-5 text-sm" aria-label="Main navigation">
+    <a href="/" class="font-display shrink-0 text-base tracking-tight text-zinc-950 md:text-lg">
+      {siteConfig.name}
+    </a>
+    <nav
+      class="flex flex-wrap items-center gap-x-5 gap-y-2 sm:justify-end"
+      aria-label="Main navigation"
+    >
       <a class:list={["nav-link", activePage === "home" && "nav-link-active"]} href="/">
         Home
       </a>
@@ -28,7 +35,10 @@ const { activePage } = Astro.props;
       >
         Projects
       </a>
-      <a href="#join-weekly" class="rounded-full border border-zinc-900 px-3 py-2 text-xs hover:border-red-600 hover:text-red-600 md:text-sm">
+      <a
+        href="#join-weekly"
+        class="rounded-full border border-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-900 transition hover:border-[#e10600] hover:text-[#e10600] sm:ml-1 sm:px-4 sm:py-2 sm:text-sm"
+      >
         Join weekly
       </a>
     </nav>

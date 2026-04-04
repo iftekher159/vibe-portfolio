@@ -4,19 +4,16 @@ import { siteConfig } from "../data/site";
 ---
 
 <MainLayout title={`404 | ${siteConfig.name}`} description="Page not found." activePage="home">
-  <section class="grid gap-5 py-10">
-    <span class="text-xs uppercase tracking-[0.12em] text-red-600">404</span>
-    <h1 class="text-5xl leading-[0.9] md:text-7xl">This page does not exist.</h1>
-    <p class="max-w-xl text-zinc-600">
+  <section class="grid max-w-2xl gap-6 py-8 md:py-12">
+    <span class="section-label">404</span>
+    <h1 class="font-display text-4xl leading-tight tracking-tight text-zinc-950 md:text-5xl">
+      This page does not exist.
+    </h1>
+    <p class="prose-muted">
       The link may be outdated or the page may have moved.
     </p>
     <div>
-      <a
-        href="/"
-        class="inline-flex rounded-full border border-red-600 bg-red-600 px-5 py-3 text-sm text-white hover:brightness-95"
-      >
-        Back to homepage
-      </a>
+      <a href="/" class="btn-primary"> Back to home </a>
     </div>
   </section>
 </MainLayout>
